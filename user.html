@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AAY BEE | Manager Workspace</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <style>
-:root{--sidebar:#123f35;--sidebar2:#0d342c;--bg:#111210;--surface:#141513;--surface2:#232520;--ink:#e9eee9;--muted:#84958c;--line:#343832;--mint:#b9dfd2;--gold:#d8aa4b;--green:#1d5849;--red:#df786c;--shadow:0 10px 30px rgba(0,0,0,.12)}
+:root{--sidebar:#123f35;--sidebar2:#0d342c;--bg:#111210;--surface:#141513;--surface2:#232520;--ink:#e9eee9;--muted:#84958c;--line:#343832;--mint:#b9dfd2;--gold:#d8aa4b;--green:#1d5849;--red:#df786c;--heading:#b9dfd2;--shadow:0 10px 30px rgba(0,0,0,.12)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-body.light{--bg:#f4f6f3;--surface:#fff;--surface2:#f5f7f4;--ink:#1b2b24;--muted:#728078;--line:#e1e7e1;--shadow:0 8px 24px rgba(24,48,36,.06)}
+body.light{--bg:#f4f6f3;--surface:#fff;--surface2:#f5f7f4;--ink:#1b2b24;--muted:#5d6e65;--line:#dce3dc;--heading:#173b35;--shadow:0 8px 24px rgba(24,48,36,.06)}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .app{min-height:100vh;display:grid;grid-template-columns:279px minmax(0,1fr)}
 .sidebar{background:var(--sidebar);color:#e8f0eb;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
@@ -17,34 +20,132 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .nav button:hover{background:rgba(255,255,255,.07)}.nav button.active{background:rgba(0,0,0,.14);box-shadow:inset 3px 0 var(--gold);color:#fff}.nav-icon{width:18px;text-align:center;font-size:16px;color:#b8d8ca}
 .side-foot{padding:20px 28px 25px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#b5c8bd}.side-foot b{display:block;color:white;margin-top:7px;font-size:12px}
 .main{min-width:0}.topbar{height:84px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;gap:16px;background:var(--surface)}
-.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--mint)}.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.icon-btn{width:43px;height:43px;border-radius:13px;border:1px solid var(--line);background:var(--surface2);color:var(--mint);font-size:16px}
+.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--heading)}.top-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.icon-btn{width:43px;height:43px;border-radius:13px;border:1px solid var(--line);background:var(--surface2);color:var(--heading);font-size:16px}
 .profile{display:flex;align-items:center;gap:10px;border-left:1px solid var(--line);padding-left:16px}.avatar{width:38px;height:38px;border-radius:50%;background:#28312b;color:var(--mint);display:grid;place-items:center;font-weight:850}.profile b{display:block;font-size:12px}.profile small{font-size:10px;color:var(--muted)}
 .content{padding:34px 36px 55px;max-width:1800px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}
-.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:900}.page-head h1{font-size:29px;margin:8px 0 4px;color:var(--mint);letter-spacing:-.03em}.page-head p{margin:0;color:var(--muted);font-size:13px}
-.primary{background:var(--green);color:#fff;border:0;border-radius:11px;padding:12px 17px;font-weight:800;font-size:12px}.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:900}.page-head h1{font-size:29px;margin:8px 0 4px;color:var(--heading);letter-spacing:-.03em}.page-head p{margin:0;color:var(--muted);font-size:13px}
+.primary{background:var(--green);color:#fff;border:0;border-radius:11px;padding:12px 17px;font-weight:800;font-size:12px;transition:filter .15s,opacity .15s}.primary:hover:not(:disabled){filter:brightness(1.12)}.primary:disabled{opacity:.48;cursor:not-allowed}
+.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:12px}.secondary:hover:not(:disabled){border-color:var(--muted)}.secondary:disabled{opacity:.5;cursor:not-allowed}
 .lang{border:1px solid var(--line);border-radius:30px;padding:4px;display:flex;background:var(--surface2)}.lang button{border:0;border-radius:22px;background:transparent;color:var(--muted);padding:8px 13px;font-size:11px;font-weight:750}.lang button.active{background:var(--green);color:white}
-.alert{border:1px solid #51442b;background:#282416;border-radius:14px;padding:17px 18px;color:#e8bc62;display:flex;gap:13px;align-items:flex-start;margin-bottom:17px}.light .alert{background:#fff8e8;border-color:#ead9ad;color:#87651e}.alert b{display:block;font-size:12px}.alert small{display:block;font-size:10px;margin-top:4px;color:inherit}.alert a{color:var(--mint);font-weight:800;cursor:pointer}
+.alert{border:1px solid #51442b;background:#282416;border-radius:14px;padding:17px 18px;color:#e8bc62;display:flex;gap:13px;align-items:flex-start;margin-bottom:17px}body.light .alert{background:#fff8e8;border-color:#ead9ad;color:#7a5912}.alert b{display:block;font-size:12px}.alert small{display:block;font-size:10px;margin-top:4px;color:inherit}.alert a{color:var(--heading);font-weight:800;cursor:pointer}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:19px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:19px 20px;min-height:150px;box-shadow:var(--shadow)}
 .stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;gap:8px}.stat-icon{width:36px;height:36px;border-radius:12px;background:#27302a;color:var(--mint);display:grid;place-items:center;font-size:16px}
-.stat strong{display:block;font-size:29px;color:var(--mint);margin:17px 0 5px;letter-spacing:-.04em}.stat small{font-size:10px;color:var(--muted)}
+.stat strong{display:block;font-size:29px;color:var(--heading);margin:17px 0 5px;letter-spacing:-.04em}.stat small{font-size:10px;color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;box-shadow:var(--shadow);margin-bottom:18px}
-.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.card h2{font-size:14px;margin:0;color:var(--mint)}.card-sub{font-size:10px;color:var(--muted);margin-top:5px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.card h2{font-size:14px;margin:0;color:var(--heading)}.card-sub{font-size:10px;color:var(--muted);margin-top:5px}
 .badge{border-radius:30px;padding:5px 9px;font-size:10px;font-weight:850;background:var(--surface2);color:var(--blue,#87b4cf);white-space:nowrap}
-.task-list{display:grid}.task{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task-left{display:flex;align-items:center;gap:13px;min-width:0}.task-icon{width:37px;height:37px;flex:none;border-radius:12px;background:#302d20;color:var(--gold);display:grid;place-items:center}.task-title{font-size:12px;font-weight:800}.task-desc{font-size:10px;color:var(--muted);margin-top:4px}.status{display:inline-block;border-radius:30px;padding:5px 10px;background:#42351d;color:#e7bc62;font-size:9px;font-weight:850;white-space:nowrap}.status.completed,.status.approved{background:#203c2d;color:#a8d8b7}.status.rejected{background:#482c29;color:#f09a8e}
+.task-list{display:grid}.task{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task-left{display:flex;align-items:center;gap:13px;min-width:0}.task-icon{width:37px;height:37px;flex:none;border-radius:12px;background:#302d20;color:var(--gold);display:grid;place-items:center}.task-title{font-size:12px;font-weight:800}.task-desc{font-size:10px;color:var(--muted);margin-top:4px}
+.status{display:inline-block;border-radius:30px;padding:5px 10px;background:#42351d;color:#e7bc62;font-size:9px;font-weight:850;white-space:nowrap;text-transform:capitalize}.status.completed,.status.approved,.status.present{background:#203c2d;color:#a8d8b7}.status.rejected,.status.absent{background:#482c29;color:#f09a8e}
+body.light .status.present,body.light .status.completed,body.light .status.approved{background:#e4f3ea;color:#175436}
+body.light .status.absent,body.light .status.rejected{background:#fdeceb;color:#992d24}
+body.light .status{background:#fcf1d6;color:#7a5912}
 .section{display:none}.section.active{display:block}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .form{display:grid;gap:11px}.form input,.form select,.form textarea{width:100%;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px 12px;outline:none}.form textarea{min-height:85px;resize:vertical}.form label{font-size:11px;color:var(--muted)}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:11px}th{color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:10px;padding:13px}.item-top{display:flex;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:10px}.empty{padding:25px 10px;text-align:center;color:var(--muted);font-size:12px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}tbody tr:last-child td{border-bottom:0}
+.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:10px;padding:13px}.item-top{display:flex;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:11px}.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:12px}
 
-#toast{position:fixed;bottom:20px;right:20px;background:var(--green);color:white;border-radius:10px;padding:12px 16px;display:none;z-index:20}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto;min-height:0}.brand{padding:15px 18px}.nav-wrap{padding:12px;overflow:visible}.nav{display:flex;flex-wrap:wrap;margin-bottom:10px}.nav-label{margin:8px}.nav button{width:auto;padding:9px 11px}.side-foot{display:none}.topbar{height:auto;padding:13px 16px}.content{padding:24px 15px}.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.profile{display:none}}@media(max-width:460px){.lang{display:flex;flex-shrink:0}.lang button{padding:7px 9px;font-size:10px}.page-head h1{font-size:24px}.stat{padding:14px}.stat strong{font-size:24px}}
+/* Punch Attendance Redesign */
+.att-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.att-field{display:grid;gap:7px}
+.att-field-left{flex:1 1 260px;max-width:380px}
+.att-field-right{position:relative;justify-items:end;flex:0 0 auto}
+.att-label{font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.att-site-select{width:100%;height:46px;padding:0 14px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:11px;outline:none;font-size:13px;font-weight:650;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.att-site-select:hover,.att-site-select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(29,88,73,.18)}
 
-.notice-wrap{position:relative}.notice-btn{position:relative}.notice-count{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#d84c42;color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center;border:2px solid var(--surface)}.notice-count[hidden]{display:none}.notice-popover{position:absolute;right:0;top:52px;width:min(340px,85vw);max-height:420px;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:14px;z-index:30;box-shadow:0 16px 40px rgba(0,0,0,.25)}.notice-popover[hidden]{display:none}.notice-popover>b{display:block;margin-bottom:8px;color:var(--mint)}.notice-popover .secondary{margin-top:10px}.table-action{border:1px solid #8b5148;background:#482c29;color:#ffd8d2;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800}
-</style></head>
-<body><div class="app">
+.att-date-btn{height:46px;min-width:196px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);display:inline-flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:750;transition:border-color .15s,box-shadow .15s}
+.att-date-btn:hover,.att-date-btn[aria-expanded="true"]{border-color:var(--green);box-shadow:0 0 0 3px rgba(29,88,73,.18)}
+.att-date-btn-main{display:inline-flex;align-items:center;gap:9px}
+.att-cal-icon{display:inline-flex;width:18px;height:18px;color:var(--gold);flex:none}
+.att-cal-caret{font-size:10px;color:var(--muted)}
+
+.cal-popover{position:absolute;top:calc(100% + 8px);right:0;width:300px;max-width:calc(100vw - 44px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;z-index:45;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.cal-popover[hidden]{display:none}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cal-title{font-size:13px;font-weight:800;color:var(--heading)}
+.cal-nav{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);display:grid;place-items:center;font-size:14px;font-weight:800}
+.cal-nav:hover:not(:disabled){border-color:var(--green);color:var(--heading)}
+.cal-nav:disabled{opacity:.35;cursor:not-allowed}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px}
+.cal-weekdays span{text-align:center;font-size:10px;font-weight:800;color:var(--muted);padding:4px 0}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day{height:34px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);font-size:12px;font-weight:650;display:grid;place-items:center;transition:background .12s,border-color .12s}
+.cal-day:hover:not(:disabled):not(.is-selected){background:var(--surface2);border-color:var(--line)}
+.cal-day.is-today:not(.is-selected){border-color:var(--gold);color:var(--gold)}
+.cal-day.is-selected{background:var(--green);color:#fff;font-weight:850}
+.cal-day:disabled{opacity:.28;cursor:not-allowed}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.cal-foot-btn{border:0;background:transparent;color:var(--heading);font-size:11px;font-weight:800;padding:4px 6px;border-radius:6px}
+.cal-foot-btn:hover{background:var(--surface2)}
+
+.att-prompt{padding:42px 20px;text-align:center;border:1px dashed var(--line);border-radius:12px;background:var(--surface2)}
+.att-prompt-icon{font-size:28px;margin-bottom:10px;opacity:.85}
+.att-prompt b{display:block;font-size:14px;color:var(--heading);margin-bottom:4px}
+.att-prompt span{font-size:12px;color:var(--muted)}
+
+.att-lock-banner{display:flex;align-items:center;gap:10px;padding:12px 15px;margin-bottom:14px;border-radius:11px;border:1px solid #2e5947;background:#1a2e25;color:#b9dfd2;font-size:12px;font-weight:650}
+body.light .att-lock-banner{background:#e9f4ee;border-color:#b7d6c5;color:#174734}
+.att-lock-banner[hidden]{display:none}
+
+.att-table th:nth-child(1){width:140px}
+.att-table th:nth-child(3){width:290px}
+.att-table td.emp-code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;font-weight:750;color:var(--heading)}
+.att-table td.emp-name{font-weight:650}
+.att-status-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.att-select{min-width:170px;height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:12px;font-weight:750;outline:none;cursor:pointer;transition:border-color .15s,background .15s}
+.att-select:focus:not(:disabled){border-color:var(--green);box-shadow:0 0 0 3px rgba(29,88,73,.18)}
+.att-select.st-present{border-color:#3a7a5c;background:#1a3026;color:#b2e3c2}
+.att-select.st-absent{border-color:#8b4c45;background:#362220;color:#f2a69c}
+.att-select.st-half_day{border-color:#8a6c2e;background:#302818;color:#ebd080}
+.att-select.st-not_marked{color:var(--muted)}
+body.light .att-select.st-present{background:#e8f6ee;border-color:#6ca888;color:#134e31}
+body.light .att-select.st-absent{background:#fdecea;border-color:#cc746a;color:#8e241c}
+body.light .att-select.st-half_day{background:#fdf4df;border-color:#c9a14a;color:#73530d}
+.att-select:disabled{cursor:not-allowed;opacity:.88;border-style:dashed}
+.att-lock-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+
+.att-submit-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.att-counts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.att-chip{font-size:11px;font-weight:750;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--muted)}
+.att-chip b{color:var(--ink)}
+.att-chip.c-present{border-color:rgba(82,163,118,.4);color:#9dd6b1}
+.att-chip.c-absent{border-color:rgba(223,120,108,.4);color:#f09a8e}
+.att-chip.c-half{border-color:rgba(216,170,75,.4);color:#e7c46a}
+body.light .att-chip.c-present{color:#175436}
+body.light .att-chip.c-absent{color:#992d24}
+body.light .att-chip.c-half{color:#7a5912}
+.att-submit-btn{padding:13px 24px;font-size:13px;letter-spacing:.01em}
+.att-note{margin:12px 0 0;font-size:11px;color:var(--muted)}
+
+/* Confirmation Modal */
+.att-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);display:flex;align-items:center;justify-content:center;padding:18px;z-index:55;backdrop-filter:blur(2px)}
+.att-modal-backdrop[hidden]{display:none}
+.att-modal{width:min(440px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.att-modal h3{margin:0 0 6px;font-size:17px;color:var(--heading)}
+.att-modal p{margin:0 0 16px;font-size:12px;color:var(--muted);line-height:1.55}
+.att-modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.att-modal-stat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.att-modal-stat small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.att-modal-stat strong{display:block;font-size:18px;color:var(--heading);margin-top:2px}
+.att-modal-warn{padding:10px 12px;border-radius:10px;border:1px solid #6b5324;background:#2b2313;color:#e8c166;font-size:11px;line-height:1.45;margin-bottom:18px}
+body.light .att-modal-warn{background:#fff8e8;border-color:#ead6a0;color:#7a5912}
+.att-modal-actions{display:flex;justify-content:flex-end;gap:10px}
+
+#toast{position:fixed;bottom:20px;right:20px;background:var(--green);color:white;border-radius:10px;padding:12px 16px;display:none;z-index:65;font-size:12px;font-weight:700;box-shadow:0 12px 28px rgba(0,0,0,.28);max-width:min(420px,calc(100vw - 40px))}
+#toast.error{background:#9f372e}
+
+@media(max-width:1000px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto;min-height:0}.brand{padding:15px 18px}.nav-wrap{padding:12px;overflow:visible}.nav{display:flex;flex-wrap:wrap;margin-bottom:10px}.nav-label{margin:8px}.nav button{width:auto;padding:9px 11px}.side-foot{display:none}.topbar{height:auto;padding:13px 16px}.content{padding:24px 15px}.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.profile{display:none}}
+@media(max-width:520px){.att-field-left{max-width:none;width:100%}.att-field-right{width:100%;justify-items:stretch}.att-date-btn{width:100%}.cal-popover{left:0;right:auto;width:100%}.att-submit-bar{flex-direction:column;align-items:stretch}.att-submit-btn{width:100%}.lang{display:flex;flex-shrink:0}.lang button{padding:7px 9px;font-size:10px}.page-head h1{font-size:24px}.stat{padding:14px}.stat strong{font-size:24px}}
+
+.notice-wrap{position:relative}.notice-btn{position:relative}.notice-count{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#d84c42;color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center;border:2px solid var(--surface)}.notice-count[hidden]{display:none}.notice-popover{position:absolute;right:0;top:52px;width:min(340px,85vw);max-height:420px;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:14px;z-index:35;box-shadow:0 16px 40px rgba(0,0,0,.25)}.notice-popover[hidden]{display:none}.notice-popover>b{display:block;margin-bottom:8px;color:var(--heading)}.notice-popover .secondary{margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brand-mark">AB</div><div><div class="brand-name">AAY BEE</div><div class="brand-sub">ELECTRICALS &<br>CONSTRUCTION</div></div></div>
+ <div class="brand"><div class="brand-mark">AB</div><div><div class="brand-name">AAY BEE</div><div class="brand-sub">ELECTRICALS &amp;<br>CONSTRUCTION</div></div></div>
  <div class="nav-wrap">
   <div class="nav-label">MY WORKSPACE</div><nav class="nav">
    <button class="active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
@@ -73,17 +174,99 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
   <article class="stat"><div class="stat-top">Tasks Assigned <span class="stat-icon">☷</span></div><strong id="statTasks">0</strong><small>Tasks assigned by Founder</small></article>
  </div>
  <article class="card"><div class="card-head"><div><h2>Tasks Assigned by Founder</h2><div class="card-sub">Work items and due dates shared with you</div></div><span class="badge">MY TASKS</span></div><div id="dashboardTasks" class="task-list"><div class="empty">No tasks assigned to you yet.</div></div></article>
- <article class="card"><div class="card-head"><div><h2>Attendance Reminder</h2><div class="card-sub">Keep employee attendance records up to date</div></div><button class="secondary" data-goto="attendance">Open attendance →</button></div><div class="alert" style="margin:0"><span>!</span><div><b id="reminderTitle">Attendance is ready</b><small id="reminderText">Select an employee and submit today's attendance.</small></div></div></article>
+ <article class="card"><div class="card-head"><div><h2>Attendance Reminder</h2><div class="card-sub">Keep employee attendance records up to date</div></div><button class="secondary" data-goto="attendance">Open attendance →</button></div><div class="alert" style="margin:0"><span>!</span><div><b id="reminderTitle">Attendance is ready</b><small id="reminderText">Select a site and date to submit today's attendance.</small></div></div></article>
 </section>
+
 <section class="section" id="page-attendance">
- <div class="page-head"><div><div class="eyebrow">EMPLOYEE RECORDS</div><h1>Punch Attendance</h1><p>Select an employee and record their attendance for the chosen date.</p></div></div>
- <div class="two-col"><article class="card"><h2>Mark employee attendance</h2><form id="attendanceForm" class="form"><label>Employee<select name="employee_id" id="attendanceEmployee" required><option value="">Loading employees…</option></select></label><label>Attendance date<input name="attendance_date" type="date" id="attendanceDate" required></label><label>Attendance status<select name="status"><option value="present">Present</option><option value="half_day">Half day</option><option value="absent">Absent</option></select></label><label>Note (optional)<textarea name="note" placeholder="Add attendance details…"></textarea></label><button class="primary">Submit Attendance</button></form><p class="muted">Attendance is recorded for the selected employee, not for your Manager account.</p></article>
- <article class="card"><h2>Recent attendance</h2><div id="recentAttendance" class="table-wrap"><div class="empty">No attendance records yet.</div></div></article></div>
+ <div class="page-head">
+  <div>
+   <div class="eyebrow">EMPLOYEE RECORDS</div>
+   <h1>Punch Attendance</h1>
+   <p>Select a site and date, mark each employee's attendance, and submit. Once submitted, records cannot be edited.</p>
+  </div>
+ </div>
+
+ <article class="card">
+  <div class="att-toolbar">
+   <div class="att-field att-field-left">
+    <label class="att-label" for="attSiteSelect">Site</label>
+    <select id="attSiteSelect" class="att-site-select">
+     <option value="">Select site</option>
+    </select>
+   </div>
+
+   <div class="att-field att-field-right" id="attDateWrap">
+    <span class="att-label">Attendance Date</span>
+    <button type="button" id="attDateBtn" class="att-date-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="attCalendarPopover">
+     <span class="att-date-btn-main">
+      <span class="att-cal-icon" aria-hidden="true">
+       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+       </svg>
+      </span>
+      <span id="attDateLabel" data-no-translate>—</span>
+     </span>
+     <span class="att-cal-caret" aria-hidden="true">▾</span>
+    </button>
+
+    <div id="attCalendarPopover" class="cal-popover" role="dialog" aria-label="Choose attendance date" hidden>
+     <div class="cal-head">
+      <button type="button" class="cal-nav" id="calPrevBtn" aria-label="Previous month">‹</button>
+      <div class="cal-title" id="calMonthTitle" data-no-translate>Month Year</div>
+      <button type="button" class="cal-nav" id="calNextBtn" aria-label="Next month">›</button>
+     </div>
+     <div class="cal-weekdays">
+      <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+     </div>
+     <div class="cal-days" id="calDaysGrid"></div>
+     <div class="cal-foot">
+      <button type="button" class="cal-foot-btn" id="calTodayBtn">Today</button>
+      <button type="button" class="cal-foot-btn" id="calCloseBtn">Close</button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div id="attSelectPrompt" class="att-prompt">
+   <div class="att-prompt-icon">📍</div>
+   <b>Select a site to load employees</b>
+   <span>Choose a site from the dropdown on the left to view employees and punch attendance.</span>
+  </div>
+
+  <div id="attTablePanel" hidden>
+   <div id="attLockBanner" class="att-lock-banner" hidden>
+    <span>🔒</span>
+    <span>Attendance already submitted for all employees on this date. Editing is disabled.</span>
+   </div>
+   <div id="attTableWrap" class="table-wrap"></div>
+   <div id="attSubmitBar" class="att-submit-bar">
+    <div id="attLiveSummary" class="att-counts"></div>
+    <button type="button" id="submitAttendanceBtn" class="primary att-submit-btn">Submit Attendance</button>
+   </div>
+   <p class="att-note">Once attendance is punched for an employee on a date, it is permanently locked for Manager accounts. Employees left as Not Marked will not be saved until marked.</p>
+  </div>
+ </article>
+
+ <article class="card">
+  <div class="card-head">
+   <div>
+    <h2>Recent attendance</h2>
+    <div class="card-sub">Read-only history of submitted employee attendance records</div>
+   </div>
+   <span class="badge">LOCKED RECORDS</span>
+  </div>
+  <div id="recentAttendance" class="table-wrap"><div class="empty">No attendance records yet.</div></div>
+ </article>
 </section>
+
 <section class="section" id="page-employees">
  <div class="page-head"><div><div class="eyebrow">SHARED COMPANY RECORDS</div><h1>Employee List</h1><p>View employee records shared with the Founder and other Managers.</p></div><button class="primary" data-goto="add">＋ Add Employee</button></div>
  <article class="card"><div id="employeeTable" class="table-wrap"><div class="empty">No employee records yet.</div></div></article>
 </section>
+
 <section class="section" id="page-add">
  <div class="page-head"><div><div class="eyebrow">NEW EMPLOYEE REQUEST</div><h1>Add Employee</h1><p>Submit employee details. The employee is added to the shared list only after Founder approval.</p></div></div>
  <div class="two-col">
@@ -101,69 +284,723 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
   <article class="card"><h2>My Employee Requests</h2><p class="muted">Track employee records sent for approval.</p><div id="myEmployeeRequests" class="list"><div class="empty">No employee requests submitted yet.</div></div></article>
  </div>
 </section>
+
 <section class="section" id="page-tasks">
  <div class="page-head"><div><div class="eyebrow">YOUR ASSIGNED WORK</div><h1>My Tasks</h1><p>Only tasks assigned to your Manager account appear here.</p></div></div><article class="card"><div id="taskList" class="task-list"><div class="empty">No tasks assigned.</div></div></article>
 </section>
+
 <section class="section" id="page-approvals">
  <div class="page-head"><div><div class="eyebrow">FOUNDER REVIEW</div><h1>Submit for Approval</h1><p>Send requests and important updates directly to the Founder.</p></div></div>
  <div class="two-col"><article class="card"><h2>New submission</h2><form id="approvalForm" class="form"><label>Subject<input name="title" placeholder="What needs approval?" required maxlength="180"></label><label>Request type<select name="request_type"><option value="employee_change">Employee data change</option><option value="purchase">Purchase / material request</option><option value="leave">Leave / schedule request</option><option value="expense">Expense approval</option><option value="other">Other</option></select></label><label>Details<textarea name="details" placeholder="Explain your request…" required></textarea></label><button class="primary">Send to Founder</button></form></article><article class="card"><h2>My submissions</h2><div id="myApprovals" class="list"><div class="empty">No submissions yet.</div></div></article></div>
 </section>
-</main></div></div><div id="toast"></div>
+</main></div></div>
+
+<!-- Irreversible Submission Confirmation Modal -->
+<div id="attConfirmModal" class="att-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="attConfirmTitle" hidden>
+ <div class="att-modal">
+  <h3 id="attConfirmTitle">Confirm Attendance Submission</h3>
+  <p id="attConfirmMeta" data-no-translate></p>
+  <div class="att-modal-grid">
+   <div class="att-modal-stat"><small>Present</small><strong id="modalCountPresent">0</strong></div>
+   <div class="att-modal-stat"><small>Absent</small><strong id="modalCountAbsent">0</strong></div>
+   <div class="att-modal-stat"><small>Half Day</small><strong id="modalCountHalf">0</strong></div>
+   <div class="att-modal-stat"><small>Skipped (Not Marked)</small><strong id="modalCountUnmarked">0</strong></div>
+  </div>
+  <div class="att-modal-warn">Once submitted, these attendance records are locked. You will not be able to edit or delete them later.</div>
+  <div class="att-modal-actions">
+   <button type="button" class="secondary" id="attConfirmCancel">Cancel</button>
+   <button type="button" class="primary" id="attConfirmSubmit">Confirm &amp; Submit</button>
+  </div>
+ </div>
+</div>
+
+<div id="toast"></div>
+
 <script>
 (async()=>{
-const sb=window.aaybeeSupabase;if(!sb){alert('Supabase configuration did not load.');return;}
-const {data:{session}}=await sb.auth.getSession();if(!session){location.replace('./index.html');return;}
+const sb=window.aaybeeSupabase;
+if(!sb){alert('Supabase configuration did not load.');return;}
+const {data:{session}}=await sb.auth.getSession();
+if(!session){location.replace('./index.html');return;}
 const {data:me,error}=await sb.from('profiles').select('id,full_name,role,active').eq('id',session.user.id).single();
 if(error||!me||!me.active||me.role!=='user'){await sb.auth.signOut();location.replace('./index.html');return;}
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const toast=m=>{$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)};
-$('sideName').textContent=me.full_name;$('topName').textContent=me.full_name;$('avatar').textContent=(me.full_name||'M').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-const hour=new Date().getHours();$('greeting').textContent=(hour<12?'Good morning, ':hour<17?'Good afternoon, ':'Good evening, ')+me.full_name;
-function showPage(n){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+n));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));$('crumb').textContent=({dashboard:'Dashboard',attendance:'Punch Attendance',employees:'Employee List',add:'Add Employee',tasks:'My Tasks',approvals:'Submit for Approval'})[n]||'Dashboard';}
-document.querySelectorAll('.nav button').forEach(x=>x.onclick=()=>showPage(x.dataset.page));document.querySelectorAll('[data-goto]').forEach(x=>x.onclick=()=>showPage(x.dataset.goto));
-$('theme').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('aaybee-user-theme',document.body.classList.contains('light')?'light':'dark');$('theme').textContent=document.body.classList.contains('light')?'☀':'☾'};
-if(localStorage.getItem('aaybee-user-theme')==='light'){document.body.classList.add('light');$('theme').textContent='☀'}
-document.querySelectorAll('input[name=\"phone\"]').forEach(el=>el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,10);}));
-$('logout').onclick=async()=>{await sb.auth.signOut();location.replace('./index.html')};
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};$('attendanceDate').value=today();$('attendanceDate').max=today();
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer=null;
+const toast=(m,isError=false)=>{
+ const el=$('toast');
+ el.textContent=m;
+ el.classList.toggle('error',!!isError);
+ el.style.display='block';
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{el.style.display='none';},isError?4500:3400);
+};
+
+$('sideName').textContent=me.full_name;
+$('topName').textContent=me.full_name;
+$('avatar').textContent=(me.full_name||'M').split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const hour=new Date().getHours();
+$('greeting').textContent=(hour<12?'Good morning, ':hour<17?'Good afternoon, ':'Good evening, ')+me.full_name;
+
+function showPage(n){
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+n));
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===n));
+ $('crumb').textContent=({dashboard:'Dashboard',attendance:'Punch Attendance',employees:'Employee List',add:'Add Employee',tasks:'My Tasks',approvals:'Submit for Approval'})[n]||'Dashboard';
+ if(n!=='attendance')closeCalendar();
+}
+document.querySelectorAll('.nav button').forEach(x=>x.onclick=()=>showPage(x.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(x=>x.onclick=()=>showPage(x.dataset.goto));
+
+$('theme').onclick=()=>{
+ document.body.classList.toggle('light');
+ localStorage.setItem('aaybee-user-theme',document.body.classList.contains('light')?'light':'dark');
+ $('theme').textContent=document.body.classList.contains('light')?'☀':'☾';
+};
+if(localStorage.getItem('aaybee-user-theme')==='light'){document.body.classList.add('light');$('theme').textContent='☀';}
+document.querySelectorAll('input[name="phone"]').forEach(el=>el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,10);}));
+$('logout').onclick=async()=>{await sb.auth.signOut();location.replace('./index.html');};
+
+/* ---------- Date helpers (local timezone safe) ---------- */
+function toISO(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
+function today(){const d=new Date();return toISO(d.getFullYear(),d.getMonth(),d.getDate());}
+function parseISO(iso){const [y,m,d]=String(iso).split('-').map(Number);return {y,m:m-1,d};}
+function formatDisplayDate(iso){
+ if(!iso)return '—';
+ const {y,m,d}=parseISO(iso);
+ const dt=new Date(y,m,d);
+ return dt.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+function statusLabel(s){
+ return ({present:'Present',absent:'Absent',half_day:'Half Day',not_marked:'Not Marked'})[s]||String(s||'—');
+}
+function ageFromDob(v){
+ if(!v)return '';
+ const d=new Date(v+'T00:00:00'),n=new Date();
+ let age=n.getFullYear()-d.getFullYear();
+ if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))age--;
+ return age>=0&&age<120?age:'';
+}
+$('userDob').max=today();
+$('userDob').onchange=()=>{$('userAge').value=ageFromDob($('userDob').value);};
+
+/* ---------- Punch Attendance State ---------- */
 let employeeRows=[];
-function ageFromDob(v){if(!v)return '';const d=new Date(v+'T00:00:00'),n=new Date();let age=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))age--;return age>=0&&age<120?age:''}
-$('userDob').max=today();$('userDob').onchange=()=>{$('userAge').value=ageFromDob($('userDob').value)};
-async function loadSetupLists(){const [s,d]=await Promise.all([sb.from('sites').select('id,name').order('name'),sb.from('designations').select('id,name').order('name')]);if(s.error)throw s.error;if(d.error)throw d.error;$('userSite').innerHTML='<option value="">Select site</option>'+(s.data||[]).map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');$('userDesignation').innerHTML='<option value="">Select designation</option>'+(d.data||[]).map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('');}
-async function loadEmployees(){const r=await sb.from('employees').select('id,employee_code,full_name,designation,site,status,joining_date,date_of_birth').order('full_name');if(r.error)throw r.error;employeeRows=r.data||[];$('employeeTable').innerHTML=employeeRows.length?`<table><thead><tr><th>Code</th><th>Employee</th><th>Age</th><th>Designation</th><th>Site</th><th>Status</th></tr></thead><tbody>${employeeRows.map(e=>`<tr><td>${esc(e.employee_code)}</td><td>${esc(e.full_name)}</td><td>${esc(ageFromDob(e.date_of_birth))}</td><td>${esc(e.designation)}</td><td>${esc(e.site)}</td><td>${esc(e.status)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No approved employee records yet.</div>';
-const old=$('attendanceEmployee').value;$('attendanceEmployee').innerHTML='<option value="">Select employee</option>'+employeeRows.filter(e=>e.status==='active').map(e=>`<option value="${e.id}">${esc(e.full_name)} · ${esc(e.employee_code)}</option>`).join('');if(employeeRows.some(e=>e.id===old))$('attendanceEmployee').value=old;}
-async function loadAttendance(){const r=await sb.from('attendance').select('employee_id,attendance_date,punched_at,status').eq('user_id',me.id).order('attendance_date',{ascending:false}).limit(200);if(r.error)throw r.error;const data=r.data||[],tod=data.filter(x=>x.attendance_date===today());$('statPresent').textContent=tod.filter(x=>x.status==='present').length;$('statAbsent').textContent=tod.filter(x=>x.status==='absent').length;
-const ids=[...new Set(data.map(x=>x.employee_id).filter(Boolean))];let emps=[];if(ids.length){const q=await sb.from('employees').select('id,full_name,employee_code').in('id',ids);if(q.error)throw q.error;emps=q.data||[];}
-$('recentAttendance').innerHTML=data.length?`<table><thead><tr><th>Employee</th><th>Date</th><th>Status</th></tr></thead><tbody>${data.slice(0,15).map(x=>`<tr><td>${esc(emps.find(e=>e.id===x.employee_id)?.full_name||'Employee')}</td><td>${esc(x.attendance_date)}</td><td>${esc(x.status)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No attendance records yet.</div>';
-const missing=employeeRows.filter(e=>e.status==='active').length-tod.length;$('attendanceAlert').style.display=missing>0?'flex':'none';$('alertTitle').textContent=missing>0?'Some employees are not marked today':'Attendance records are up to date';$('alertText').textContent=missing>0?`${missing} active employee(s) do not have an attendance entry for today.`:'Attendance has been entered for all active employees.';$('reminderTitle').textContent=missing>0?`${missing} employee(s) still need attendance`:'Attendance records are up to date';$('reminderText').textContent=missing>0?'Select each employee and record their attendance for today.':'All active employees have an attendance entry for today.';}
-async function loadTasks(){const r=await sb.from('tasks').select('*').eq('assigned_to',me.id).order('created_at',{ascending:false});if(r.error)throw r.error;const data=r.data||[];$('statTasks').textContent=data.filter(t=>t.status!=='completed').length;const render=t=>`<div class="task"><div class="task-left"><div class="task-icon">☷</div><div><div class="task-title">${esc(t.title)}</div><div class="task-desc">${esc(t.details||'No additional instructions')} · Due: ${esc(t.due_date||'Not set')}</div></div></div><span class="status ${t.status==='completed'?'completed':''}">${esc(t.status||'pending').replace('_',' ')}</span></div>`;$('dashboardTasks').innerHTML=data.length?data.slice(0,5).map(render).join(''):'<div class="empty">No tasks assigned to you yet.</div>';$('taskList').innerHTML=data.length?data.map(t=>`<div class="item"><div class="item-top"><div><b>${esc(t.title)}</b><div class="muted">Due: ${esc(t.due_date||'Not set')}</div></div><span class="status ${t.status==='completed'?'completed':''}">${esc(t.status)}</span></div><p class="muted">${esc(t.details||'')}</p>${t.status!=='completed'?`<form class="taskUpdate form" data-id="${t.id}"><label>Update status<select name="status"><option value="pending" ${t.status==='pending'?'selected':''}>Pending</option><option value="in_progress" ${t.status==='in_progress'?'selected':''}>In progress</option><option value="completed">Completed</option></select></label><textarea name="note" placeholder="Progress update for Founder"></textarea><button class="primary">Send Update</button></form>`:''}</div>`).join(''):'<div class="empty">No tasks assigned to you.</div>';
-document.querySelectorAll('.taskUpdate').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const d=new FormData(f);const q=await sb.rpc('update_my_task',{p_task_id:f.dataset.id,p_status:d.get('status'),p_note:d.get('note')||null});if(q.error)return toast(q.error.message);toast('Task update sent to Founder.');loadTasks();});}
-async function loadApprovals(){const [a,r]=await Promise.all([sb.from('approvals').select('*').eq('submitted_by',me.id).order('created_at',{ascending:false}),sb.from('employee_requests').select('*').eq('submitted_by',me.id).order('created_at',{ascending:false})]);if(a.error)throw a.error;if(r.error)throw r.error;$('myApprovals').innerHTML=(a.data||[]).map(x=>`<div class="item"><div class="item-top"><b>${esc(x.title)}</b><span class="status">${esc(x.status)}</span></div><p class="muted">${esc(x.details)}</p></div>`).join('')||'<div class="empty">No general submissions yet.</div>';$('myEmployeeRequests').innerHTML=(r.data||[]).map(x=>`<div class="item"><div class="item-top"><b>${esc(x.full_name)} · ${esc(x.employee_code)}</b><span class="status ${x.status==='approved'?'approved':x.status==='rejected'?'rejected':''}">${esc(x.status)}</span></div><div class="muted">Submitted ${new Date(x.created_at).toLocaleString()}</div></div>`).join('')||'<div class="empty">No employee requests submitted yet.</div>';}
-$('employeeForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget),phone=String(f.get('phone')||'').trim();if(!/^[0-9]{10}$/.test(phone))return toast('Enter a valid 10-digit phone number.');if(!f.get('site')||!f.get('designation'))return toast('Select a site and designation from the lists.');const r=await sb.from('employee_requests').insert({employee_code:f.get('employee_code').trim(),full_name:f.get('full_name').trim(),date_of_birth:f.get('date_of_birth'),designation:f.get('designation'),site:f.get('site'),phone,joining_date:f.get('joining_date')||null,submitted_by:me.id});if(r.error)return toast(r.error.message);e.currentTarget.reset();$('userAge').value='';toast('Sent to Founder for approval. It will appear in Employee List only after approval.');await loadApprovals();showPage('add');};
-$('attendanceForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const r=await sb.from('attendance').insert({employee_id:f.get('employee_id'),user_id:me.id,attendance_date:f.get('attendance_date'),status:f.get('status'),admin_note:f.get('note')||null});if(r.error)return toast(r.error.message);e.currentTarget.reset();$('attendanceDate').value=today();toast('Employee attendance submitted.');refresh();};
-$('approvalForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const r=await sb.from('approvals').insert({submitted_by:me.id,title:f.get('title').trim(),request_type:f.get('request_type'),details:f.get('details').trim()});if(r.error)return toast(r.error.message);e.currentTarget.reset();toast('Submission sent to Founder.');loadApprovals();};
-async function loadNotifications(){const r=await sb.from('notifications').select('id,title,message,kind,is_read,created_at').eq('recipient_id',me.id).eq('is_read',false).order('created_at',{ascending:false}).limit(30);if(r.error)throw r.error;const items=r.data||[];$('notificationCount').hidden=items.length===0;$('notificationCount').textContent=items.length>99?'99+':items.length;$('bellNotifications').innerHTML=items.length?items.map(n=>`<div class="item"><b>${esc(n.title)}</b><div class="muted">${esc(n.message)} · ${new Date(n.created_at).toLocaleString()}</div></div>`).join(''):'<div class="empty">No unread notifications.</div>';}
-async function refresh(){try{await loadSetupLists();await loadEmployees();await Promise.all([loadAttendance(),loadTasks(),loadApprovals(),loadNotifications()]);}catch(e){console.error(e);toast('Could not load shared data: '+e.message);}}
-$('refresh').onclick=refresh;
+let siteRows=[];
+let selectedSite='';
+let selectedDate=today();
+const initDate=parseISO(selectedDate);
+let calViewYear=initDate.y;
+let calViewMonth=initDate.m;
+let dateAttendanceMap=new Map(); // employee_id -> saved attendance row for selectedDate
+let draftStatuses=new Map();     // `${selectedDate}|${employee_id}` -> status
+let pendingSubmission=[];
+let isSubmittingAttendance=false;
+let attLoadSeq=0;
+let lastSitesSig='';
+let lastDesigSig='';
+let currentTableKey='';
+
+$('attDateLabel').textContent=formatDisplayDate(selectedDate);
+
+/* ---------- Custom Calendar Popover ---------- */
+function renderCalendar(){
+ const nowStr=today();
+ const nowParts=parseISO(nowStr);
+ const titleDt=new Date(calViewYear,calViewMonth,1);
+ $('calMonthTitle').textContent=titleDt.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ $('calNextBtn').disabled=(calViewYear>nowParts.y)||(calViewYear===nowParts.y&&calViewMonth>=nowParts.m);
+
+ const firstDay=new Date(calViewYear,calViewMonth,1).getDay();
+ const daysInMonth=new Date(calViewYear,calViewMonth+1,0).getDate();
+ const cells=[];
+ for(let i=0;i<firstDay;i++){cells.push('<span aria-hidden="true"></span>');}
+ for(let day=1;day<=daysInMonth;day++){
+  const iso=toISO(calViewYear,calViewMonth,day);
+  const isFuture=iso>nowStr;
+  const isToday=iso===nowStr;
+  const isSelected=iso===selectedDate;
+  const cls=['cal-day',isToday?'is-today':'',isSelected?'is-selected':''].filter(Boolean).join(' ');
+  cells.push(`<button type="button" class="${cls}" data-cal-date="${iso}" ${isFuture?'disabled':''} ${isSelected?'aria-pressed="true"':''}>${day}</button>`);
+ }
+ $('calDaysGrid').innerHTML=cells.join('');
+ $('calDaysGrid').querySelectorAll('[data-cal-date]').forEach(btn=>{
+  btn.onclick=async()=>{
+   const nextDate=btn.dataset.calDate;
+   closeCalendar();
+   if(nextDate&&nextDate<=today()&&nextDate!==selectedDate){
+    selectedDate=nextDate;
+    $('attDateLabel').textContent=formatDisplayDate(selectedDate);
+    currentTableKey='';
+    try{
+     await loadDateAttendance(selectedDate);
+     renderAttendanceSheet({preserveFocus:false});
+    }catch(e){
+     console.error(e);
+     toast('Could not load attendance for selected date: '+e.message,true);
+    }
+   }
+  };
+ });
+}
+function openCalendar(){
+ const p=parseISO(selectedDate);
+ calViewYear=p.y;calViewMonth=p.m;
+ renderCalendar();
+ $('attCalendarPopover').hidden=false;
+ $('attDateBtn').setAttribute('aria-expanded','true');
+}
+function closeCalendar(){
+ $('attCalendarPopover').hidden=true;
+ $('attDateBtn').setAttribute('aria-expanded','false');
+}
+$('attDateBtn').onclick=()=>{
+ if($('attCalendarPopover').hidden)openCalendar();else closeCalendar();
+};
+$('calPrevBtn').onclick=()=>{
+ calViewMonth--;
+ if(calViewMonth<0){calViewMonth=11;calViewYear--;}
+ renderCalendar();
+};
+$('calNextBtn').onclick=()=>{
+ const nowParts=parseISO(today());
+ if(calViewYear>nowParts.y||(calViewYear===nowParts.y&&calViewMonth>=nowParts.m))return;
+ calViewMonth++;
+ if(calViewMonth>11){calViewMonth=0;calViewYear++;}
+ renderCalendar();
+};
+$('calTodayBtn').onclick=async()=>{
+ const t=today();
+ closeCalendar();
+ if(selectedDate!==t){
+  selectedDate=t;
+  $('attDateLabel').textContent=formatDisplayDate(selectedDate);
+  currentTableKey='';
+  try{
+   await loadDateAttendance(selectedDate);
+   renderAttendanceSheet({preserveFocus:false});
+  }catch(e){
+   toast('Could not load today\'s attendance: '+e.message,true);
+  }
+ }
+};
+$('calCloseBtn').onclick=closeCalendar;
+
+document.addEventListener('click',e=>{
+ if(!$('attCalendarPopover').hidden&&!$('attDateWrap').contains(e.target))closeCalendar();
+ const nw=document.querySelector('.notice-wrap');
+ if(!$('notificationPopover').hidden&&nw&&!nw.contains(e.target))$('notificationPopover').hidden=true;
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  if(!$('attConfirmModal').hidden)closeConfirmModal();
+  else if(!$('attCalendarPopover').hidden)closeCalendar();
+  else if(!$('notificationPopover').hidden)$('notificationPopover').hidden=true;
+ }
+});
+
+/* ---------- Data Loaders ---------- */
+async function loadSetupLists(){
+ const [s,d]=await Promise.all([
+  sb.from('sites').select('id,name').order('name'),
+  sb.from('designations').select('id,name').order('name')
+ ]);
+ if(s.error)throw s.error;
+ if(d.error)throw d.error;
+ siteRows=s.data||[];
+ const desigs=d.data||[];
+ const sSig=JSON.stringify(siteRows.map(x=>x.name));
+ if(sSig!==lastSitesSig){
+  lastSitesSig=sSig;
+  const oldUserSite=$('userSite').value;
+  $('userSite').innerHTML='<option value="">Select site</option>'+siteRows.map(x=>`<option value="${esc(x.name)}" data-no-translate>${esc(x.name)}</option>`).join('');
+  if(siteRows.some(x=>x.name===oldUserSite))$('userSite').value=oldUserSite;
+
+  const oldAttSite=selectedSite||$('attSiteSelect').value;
+  $('attSiteSelect').innerHTML='<option value="">Select site</option>'+siteRows.map(x=>`<option value="${esc(x.name)}" data-no-translate>${esc(x.name)}</option>`).join('');
+  if(oldAttSite&&siteRows.some(x=>x.name===oldAttSite)){
+   $('attSiteSelect').value=oldAttSite;
+   selectedSite=oldAttSite;
+  }else{
+   selectedSite='';
+   $('attSiteSelect').value='';
+  }
+ }
+ const dSig=JSON.stringify(desigs.map(x=>x.name));
+ if(dSig!==lastDesigSig){
+  lastDesigSig=dSig;
+  const oldDesig=$('userDesignation').value;
+  $('userDesignation').innerHTML='<option value="">Select designation</option>'+desigs.map(x=>`<option value="${esc(x.name)}" data-no-translate>${esc(x.name)}</option>`).join('');
+  if(desigs.some(x=>x.name===oldDesig))$('userDesignation').value=oldDesig;
+ }
+}
+
+async function loadEmployees(){
+ const r=await sb.from('employees')
+  .select('id,employee_code,full_name,designation,site,status,joining_date,date_of_birth')
+  .order('full_name');
+ if(r.error)throw r.error;
+ employeeRows=r.data||[];
+ $('employeeTable').innerHTML=employeeRows.length
+  ?`<table><thead><tr><th>Code</th><th>Employee</th><th>Age</th><th>Designation</th><th>Site</th><th>Status</th></tr></thead><tbody>${employeeRows.map(e=>`<tr><td data-no-translate>${esc(e.employee_code)}</td><td data-no-translate>${esc(e.full_name)}</td><td data-no-translate>${esc(ageFromDob(e.date_of_birth))}</td><td data-no-translate>${esc(e.designation)}</td><td data-no-translate>${esc(e.site)}</td><td><span class="status ${e.status==='active'?'approved':'rejected'}">${esc(e.status)}</span></td></tr>`).join('')}</tbody></table>`
+  :'<div class="empty">No approved employee records yet.</div>';
+}
+
+async function loadDateAttendance(dateStr){
+ const seq=++attLoadSeq;
+ const r=await sb.from('attendance')
+  .select('employee_id,attendance_date,punched_at,status,user_id')
+  .eq('attendance_date',dateStr);
+ if(r.error)throw r.error;
+ if(seq!==attLoadSeq)return; // Ignore stale response
+ const nextMap=new Map();
+ (r.data||[]).forEach(row=>{
+  if(row.employee_id)nextMap.set(row.employee_id,row);
+ });
+ dateAttendanceMap=nextMap;
+ // Clear any local drafts that are now punched on the server
+ for(const empId of dateAttendanceMap.keys()){
+  draftStatuses.delete(`${dateStr}|${empId}`);
+ }
+}
+
+function getSiteEmployees(){
+ if(!selectedSite)return [];
+ return employeeRows
+  .filter(e=>e.status==='active'&&String(e.site||'').trim()===selectedSite.trim())
+  .sort((a,b)=>String(a.employee_code||'').localeCompare(String(b.employee_code||''),undefined,{numeric:true,sensitivity:'base'}));
+}
+
+function updateSummaryAndButton(siteEmps){
+ let locked=0,present=0,absent=0,half=0,unmarked=0;
+ siteEmps.forEach(emp=>{
+  if(dateAttendanceMap.has(emp.id)){
+   locked++;
+  }else{
+   const v=draftStatuses.get(`${selectedDate}|${emp.id}`)||'not_marked';
+   if(v==='present')present++;
+   else if(v==='absent')absent++;
+   else if(v==='half_day')half++;
+   else unmarked++;
+  }
+ });
+ const allLocked=siteEmps.length>0&&locked===siteEmps.length;
+ $('attLockBanner').hidden=!allLocked;
+ $('attLiveSummary').innerHTML=[
+  `<span class="att-chip c-present"><span>Present</span>: <b>${present}</b></span>`,
+  `<span class="att-chip c-absent"><span>Absent</span>: <b>${absent}</b></span>`,
+  `<span class="att-chip c-half"><span>Half Day</span>: <b>${half}</b></span>`,
+  `<span class="att-chip"><span>Not Marked</span>: <b>${unmarked}</b></span>`,
+  locked>0?`<span class="att-chip"><span>Locked</span>: <b>${locked}</b></span>`:''
+ ].filter(Boolean).join('');
+ const btn=$('submitAttendanceBtn');
+ btn.disabled=isSubmittingAttendance||siteEmps.length===0||allLocked;
+ btn.textContent=isSubmittingAttendance?'Submitting…':'Submit Attendance';
+}
+
+function applySelectStatusClass(sel,status){
+ sel.classList.remove('st-present','st-absent','st-half_day','st-not_marked');
+ sel.classList.add('st-'+(status||'not_marked'));
+}
+
+function renderStatusCellInner(emp){
+ const lockedRow=dateAttendanceMap.get(emp.id);
+ const key=`${selectedDate}|${emp.id}`;
+ const val=lockedRow?lockedRow.status:(draftStatuses.get(key)||'not_marked');
+ const timeStr=lockedRow?.punched_at?new Date(lockedRow.punched_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+ const lockTitle=timeStr?`Submitted at ${timeStr}. Editing is disabled.`:'Already submitted. Editing is disabled.';
+ return `<div class="att-status-wrap" data-emp-cell="${esc(emp.id)}">
+  <select class="att-select st-${esc(val)}" data-emp-id="${esc(emp.id)}" aria-label="Attendance status for ${esc(emp.full_name)}" ${lockedRow?'disabled data-locked="true"':''}>
+   <option value="present" ${val==='present'?'selected':''}>Present</option>
+   <option value="absent" ${val==='absent'?'selected':''}>Absent</option>
+   <option value="half_day" ${val==='half_day'?'selected':''}>Half Day</option>
+   <option value="not_marked" ${val==='not_marked'?'selected':''}>Not Marked</option>
+  </select>
+  ${lockedRow?`<span class="att-lock-pill" title="${esc(lockTitle)}">🔒 <span>Locked</span>${timeStr?` · <span data-no-translate>${esc(timeStr)}</span>`:''}</span>`:''}
+ </div>`;
+}
+
+function bindAttendanceSelects(siteEmps){
+ $('attTableWrap').querySelectorAll('select[data-emp-id]').forEach(sel=>{
+  if(sel.disabled)return;
+  sel.onchange=()=>{
+   const empId=sel.dataset.empId;
+   if(dateAttendanceMap.has(empId)){
+    renderAttendanceSheet({preserveFocus:false});
+    return;
+   }
+   const v=sel.value;
+   draftStatuses.set(`${selectedDate}|${empId}`,v);
+   applySelectStatusClass(sel,v);
+   updateSummaryAndButton(siteEmps);
+  };
+ });
+}
+
+function renderAttendanceSheet({preserveFocus=false}={}){
+ if(!selectedSite){
+  $('attSelectPrompt').hidden=false;
+  $('attTablePanel').hidden=true;
+  currentTableKey='';
+  return;
+ }
+ $('attSelectPrompt').hidden=true;
+ $('attTablePanel').hidden=false;
+
+ const siteEmps=getSiteEmployees();
+ if(!siteEmps.length){
+  $('attLockBanner').hidden=true;
+  $('attTableWrap').innerHTML='<div class="empty">No active employees found for this site.</div>';
+  $('attSubmitBar').hidden=true;
+  currentTableKey='';
+  return;
+ }
+ $('attSubmitBar').hidden=false;
+
+ const nextKey=`${selectedSite}|${selectedDate}|${siteEmps.map(e=>e.id).join(',')}`;
+ // During background 10s poll, update newly-locked rows in place so open dropdowns never collapse
+ if(preserveFocus&&currentTableKey===nextKey&&$('attTableWrap').querySelector('table.att-table')){
+  siteEmps.forEach(emp=>{
+   const sel=$('attTableWrap').querySelector(`select[data-emp-id="${CSS.escape(emp.id)}"]`);
+   if(!sel)return;
+   const lockedRow=dateAttendanceMap.get(emp.id);
+   if(lockedRow&&!sel.disabled){
+    const td=sel.closest('td');
+    if(td)td.innerHTML=renderStatusCellInner(emp);
+   }
+  });
+  updateSummaryAndButton(siteEmps);
+  return;
+ }
+
+ currentTableKey=nextKey;
+ $('attTableWrap').innerHTML=`<table class="att-table">
+  <thead>
+   <tr>
+    <th>Code</th>
+    <th>Employee Name</th>
+    <th>Attendance</th>
+   </tr>
+  </thead>
+  <tbody>
+   ${siteEmps.map(emp=>`<tr>
+    <td class="emp-code" data-no-translate>${esc(emp.employee_code)}</td>
+    <td class="emp-name" data-no-translate>${esc(emp.full_name)}</td>
+    <td>${renderStatusCellInner(emp)}</td>
+   </tr>`).join('')}
+  </tbody>
+ </table>`;
+ bindAttendanceSelects(siteEmps);
+ updateSummaryAndButton(siteEmps);
+}
+
+$('attSiteSelect').onchange=async()=>{
+ selectedSite=$('attSiteSelect').value;
+ currentTableKey='';
+ if(selectedSite){
+  try{
+   await loadDateAttendance(selectedDate);
+  }catch(e){
+   toast('Could not load existing attendance: '+e.message,true);
+  }
+ }
+ renderAttendanceSheet({preserveFocus:false});
+};
+
+/* ---------- Confirm Modal & Submit ---------- */
+function closeConfirmModal(){
+ $('attConfirmModal').hidden=true;
+ pendingSubmission=[];
+}
+$('attConfirmCancel').onclick=closeConfirmModal;
+$('attConfirmModal').onclick=e=>{if(e.target===$('attConfirmModal'))closeConfirmModal();};
+
+$('submitAttendanceBtn').onclick=()=>{
+ if(isSubmittingAttendance)return;
+ if(!selectedSite){toast('Select a site first.',true);return;}
+ if(selectedDate>today()){toast('Attendance cannot be marked for a future date.',true);return;}
+ const siteEmps=getSiteEmployees();
+ const toSubmit=[];
+ let present=0,absent=0,half=0,unmarked=0;
+ siteEmps.forEach(emp=>{
+  if(dateAttendanceMap.has(emp.id))return; // Strictly no editing locked rows
+  const v=draftStatuses.get(`${selectedDate}|${emp.id}`)||'not_marked';
+  if(v==='present'||v==='absent'||v==='half_day'){
+   toSubmit.push({employee_id:emp.id,user_id:me.id,attendance_date:selectedDate,status:v,admin_note:null});
+   if(v==='present')present++;
+   else if(v==='absent')absent++;
+   else if(v==='half_day')half++;
+  }else{
+   unmarked++;
+  }
+ });
+ if(!toSubmit.length){
+  toast('Select Present, Absent, or Half Day for at least one unmarked employee.',true);
+  return;
+ }
+ pendingSubmission=toSubmit;
+ $('attConfirmMeta').textContent=`${selectedSite} · ${formatDisplayDate(selectedDate)}`;
+ $('modalCountPresent').textContent=present;
+ $('modalCountAbsent').textContent=absent;
+ $('modalCountHalf').textContent=half;
+ $('modalCountUnmarked').textContent=unmarked;
+ $('attConfirmModal').hidden=false;
+};
+
+$('attConfirmSubmit').onclick=async()=>{
+ if(isSubmittingAttendance||!pendingSubmission.length)return;
+ const payload=pendingSubmission.slice();
+ closeConfirmModal();
+ isSubmittingAttendance=true;
+ updateSummaryAndButton(getSiteEmployees());
+ try{
+  let savedCount=0;
+  let skippedCount=0;
+  const first=await sb.from('attendance').insert(payload);
+  if(!first.error){
+   savedCount=payload.length;
+  }else if(first.error.code==='23505'){
+   // Another manager or session marked one or more employees moments ago; lock those and save remaining
+   await loadDateAttendance(selectedDate);
+   const remaining=payload.filter(row=>!dateAttendanceMap.has(row.employee_id));
+   skippedCount=payload.length-remaining.length;
+   if(remaining.length){
+    const second=await sb.from('attendance').insert(remaining);
+    if(second.error){
+     // Fall back per-row if a second concurrent collision occurred
+     if(second.error.code==='23505'){
+      for(const row of remaining){
+       const one=await sb.from('attendance').insert(row);
+       if(!one.error)savedCount++;
+       else if(one.error.code==='23505')skippedCount++;
+       else throw one.error;
+      }
+     }else{
+      throw second.error;
+     }
+    }else{
+     savedCount=remaining.length;
+    }
+   }
+  }else{
+   throw first.error;
+  }
+  payload.forEach(row=>draftStatuses.delete(`${row.attendance_date}|${row.employee_id}`));
+  await Promise.all([loadDateAttendance(selectedDate),loadAttendance()]);
+  currentTableKey='';
+  renderAttendanceSheet({preserveFocus:false});
+  if(savedCount>0&&skippedCount>0){
+   toast(`Submitted ${savedCount} employee(s). ${skippedCount} already marked & locked.`);
+  }else if(savedCount>0){
+   toast(`Attendance submitted for ${savedCount} employee(s). Records are now locked.`);
+  }else{
+   toast('Selected employees already have submitted attendance and are locked.',true);
+  }
+ }catch(e){
+  console.error(e);
+  toast('Could not submit attendance: '+(e.message||'Unknown error'),true);
+ }finally{
+  isSubmittingAttendance=false;
+  updateSummaryAndButton(getSiteEmployees());
+ }
+};
+
+/* ---------- Dashboard Stats & Recent Attendance (Shared across Managers) ---------- */
+async function loadAttendance(){
+ const t=today();
+ const [todayRes,recentRes]=await Promise.all([
+  sb.from('attendance').select('employee_id,attendance_date,punched_at,status').eq('attendance_date',t),
+  sb.from('attendance').select('employee_id,attendance_date,punched_at,status').order('attendance_date',{ascending:false}).order('punched_at',{ascending:false}).limit(50)
+ ]);
+ if(todayRes.error)throw todayRes.error;
+ if(recentRes.error)throw recentRes.error;
+ const tod=todayRes.data||[];
+ const data=recentRes.data||[];
+
+ $('statPresent').textContent=tod.filter(x=>x.status==='present').length;
+ $('statAbsent').textContent=tod.filter(x=>x.status==='absent').length;
+
+ const activeCount=employeeRows.filter(e=>e.status==='active').length;
+ const markedIds=new Set(tod.map(x=>x.employee_id).filter(Boolean));
+ const missing=Math.max(0,activeCount-markedIds.size);
+ $('attendanceAlert').style.display=missing>0?'flex':'none';
+ $('alertTitle').textContent=missing>0?'Some employees are not marked today':'Attendance records are up to date';
+ $('alertText').textContent=missing>0?`${missing} active employee(s) do not have an attendance entry for today.`:'Attendance has been entered for all active employees.';
+ $('reminderTitle').textContent=missing>0?`${missing} employee(s) still need attendance`:'Attendance records are up to date';
+ $('reminderText').textContent=missing>0?'Select a site and date to mark remaining employees for today.':'All active employees have an attendance entry for today.';
+
+ const empMap=new Map(employeeRows.map(e=>[e.id,e]));
+ const missingIds=[...new Set(data.map(x=>x.employee_id).filter(id=>id&&!empMap.has(id)))];
+ if(missingIds.length){
+  const q=await sb.from('employees').select('id,full_name,employee_code,site').in('id',missingIds);
+  if(!q.error)(q.data||[]).forEach(e=>empMap.set(e.id,e));
+ }
+ $('recentAttendance').innerHTML=data.length
+  ?`<table><thead><tr><th>Code</th><th>Employee</th><th>Site</th><th>Date</th><th>Status</th><th>Punched At</th></tr></thead><tbody>${data.slice(0,25).map(x=>{
+    const emp=empMap.get(x.employee_id);
+    const pt=x.punched_at?new Date(x.punched_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'—';
+    return `<tr>
+     <td data-no-translate>${esc(emp?.employee_code||'—')}</td>
+     <td data-no-translate>${esc(emp?.full_name||'Employee')}</td>
+     <td data-no-translate>${esc(emp?.site||'—')}</td>
+     <td data-no-translate>${esc(formatDisplayDate(x.attendance_date))}</td>
+     <td><span class="status ${esc(x.status)}">${esc(statusLabel(x.status))}</span></td>
+     <td data-no-translate>${esc(pt)}</td>
+    </tr>`;
+   }).join('')}</tbody></table>`
+  :'<div class="empty">No attendance records yet.</div>';
+}
+
+/* ---------- Tasks, Approvals, Notifications ---------- */
+async function loadTasks(){
+ const r=await sb.from('tasks').select('*').eq('assigned_to',me.id).order('created_at',{ascending:false});
+ if(r.error)throw r.error;
+ const data=r.data||[];
+ $('statTasks').textContent=data.filter(t=>t.status!=='completed').length;
+ const render=t=>`<div class="task"><div class="task-left"><div class="task-icon">☷</div><div><div class="task-title" data-no-translate>${esc(t.title)}</div><div class="task-desc">${esc(t.details||'No additional instructions')} · Due: ${esc(t.due_date||'Not set')}</div></div></div><span class="status ${t.status==='completed'?'completed':''}">${esc(t.status||'pending').replace('_',' ')}</span></div>`;
+ $('dashboardTasks').innerHTML=data.length?data.slice(0,5).map(render).join(''):'<div class="empty">No tasks assigned to you yet.</div>';
+ $('taskList').innerHTML=data.length?data.map(t=>`<div class="item"><div class="item-top"><div><b data-no-translate>${esc(t.title)}</b><div class="muted">Due: ${esc(t.due_date||'Not set')}</div></div><span class="status ${t.status==='completed'?'completed':''}">${esc(t.status)}</span></div><p class="muted" data-no-translate>${esc(t.details||'')}</p>${t.status!=='completed'?`<form class="taskUpdate form" data-id="${t.id}"><label>Update status<select name="status"><option value="pending" ${t.status==='pending'?'selected':''}>Pending</option><option value="in_progress" ${t.status==='in_progress'?'selected':''}>In progress</option><option value="completed">Completed</option></select></label><textarea name="note" placeholder="Progress update for Founder"></textarea><button class="primary">Send Update</button></form>`:''}</div>`).join(''):'<div class="empty">No tasks assigned to you.</div>';
+ document.querySelectorAll('.taskUpdate').forEach(f=>f.onsubmit=async e=>{
+  e.preventDefault();
+  const d=new FormData(f);
+  const q=await sb.rpc('update_my_task',{p_task_id:f.dataset.id,p_status:d.get('status'),p_note:d.get('note')||null});
+  if(q.error)return toast(q.error.message,true);
+  toast('Task update sent to Founder.');
+  loadTasks();
+ });
+}
+
+async function loadApprovals(){
+ const [a,r]=await Promise.all([
+  sb.from('approvals').select('*').eq('submitted_by',me.id).order('created_at',{ascending:false}),
+  sb.from('employee_requests').select('*').eq('submitted_by',me.id).order('created_at',{ascending:false})
+ ]);
+ if(a.error)throw a.error;
+ if(r.error)throw r.error;
+ $('myApprovals').innerHTML=(a.data||[]).map(x=>`<div class="item"><div class="item-top"><b data-no-translate>${esc(x.title)}</b><span class="status">${esc(x.status)}</span></div><p class="muted" data-no-translate>${esc(x.details)}</p></div>`).join('')||'<div class="empty">No general submissions yet.</div>';
+ $('myEmployeeRequests').innerHTML=(r.data||[]).map(x=>`<div class="item"><div class="item-top"><b data-no-translate>${esc(x.full_name)} · ${esc(x.employee_code)}</b><span class="status ${x.status==='approved'?'approved':x.status==='rejected'?'rejected':''}">${esc(x.status)}</span></div><div class="muted">Submitted ${new Date(x.created_at).toLocaleString()}</div></div>`).join('')||'<div class="empty">No employee requests submitted yet.</div>';
+}
+
+$('employeeForm').onsubmit=async e=>{
+ e.preventDefault();
+ const f=new FormData(e.currentTarget),phone=String(f.get('phone')||'').trim();
+ if(!/^[0-9]{10}$/.test(phone))return toast('Enter a valid 10-digit phone number.',true);
+ if(!f.get('site')||!f.get('designation'))return toast('Select a site and designation from the lists.',true);
+ const r=await sb.from('employee_requests').insert({employee_code:f.get('employee_code').trim(),full_name:f.get('full_name').trim(),date_of_birth:f.get('date_of_birth'),designation:f.get('designation'),site:f.get('site'),phone,joining_date:f.get('joining_date')||null,submitted_by:me.id});
+ if(r.error)return toast(r.error.message,true);
+ e.currentTarget.reset();
+ $('userAge').value='';
+ toast('Sent to Founder for approval. It will appear in Employee List only after approval.');
+ await loadApprovals();
+ showPage('add');
+};
+
+$('approvalForm').onsubmit=async e=>{
+ e.preventDefault();
+ const f=new FormData(e.currentTarget);
+ const r=await sb.from('approvals').insert({submitted_by:me.id,title:f.get('title').trim(),request_type:f.get('request_type'),details:f.get('details').trim()});
+ if(r.error)return toast(r.error.message,true);
+ e.currentTarget.reset();
+ toast('Submission sent to Founder.');
+ loadApprovals();
+};
+
+async function loadNotifications(){
+ const r=await sb.from('notifications').select('id,title,message,kind,is_read,created_at').eq('recipient_id',me.id).eq('is_read',false).order('created_at',{ascending:false}).limit(30);
+ if(r.error)throw r.error;
+ const items=r.data||[];
+ $('notificationCount').hidden=items.length===0;
+ $('notificationCount').textContent=items.length>99?'99+':items.length;
+ $('bellNotifications').innerHTML=items.length?items.map(n=>`<div class="item"><b data-no-translate>${esc(n.title)}</b><div class="muted" data-no-translate>${esc(n.message)} · ${new Date(n.created_at).toLocaleString()}</div></div>`).join(''):'<div class="empty">No unread notifications.</div>';
+}
+
+async function refresh(fromTimer=false){
+ try{
+  await loadSetupLists();
+  await loadEmployees();
+  await Promise.all([
+   loadAttendance(),
+   loadDateAttendance(selectedDate),
+   loadTasks(),
+   loadApprovals(),
+   loadNotifications()
+  ]);
+  renderAttendanceSheet({preserveFocus:fromTimer});
+ }catch(e){
+  console.error(e);
+  if(!fromTimer)toast('Could not load shared data: '+e.message,true);
+ }
+}
+
+$('refresh').onclick=()=>refresh(false);
 $('notificationBell').onclick=()=>{$('notificationPopover').hidden=!$('notificationPopover').hidden;};
-$('markAllRead').onclick=async()=>{const q=await sb.from('notifications').update({is_read:true}).eq('recipient_id',me.id).eq('is_read',false);if(q.error)return toast(q.error.message);loadNotifications();};
-await refresh();setInterval(refresh,10000);
+$('markAllRead').onclick=async()=>{
+ const q=await sb.from('notifications').update({is_read:true}).eq('recipient_id',me.id).eq('is_read',false);
+ if(q.error)return toast(q.error.message,true);
+ loadNotifications();
+};
+
+await refresh(false);
+setInterval(()=>refresh(true),10000);
 })();
 </script>
+
 <script>
 (()=> {
 const dict={
-"Dashboard":"ଡ୍ୟାସବୋର୍ଡ","Employee Attendance":"କର୍ମଚାରୀ ଉପସ୍ଥିତି","Employee Data":"କର୍ମଚାରୀ ତଥ୍ୟ","Add Employee":"କର୍ମଚାରୀ ଯୋଡନ୍ତୁ","Site & Designation":"ସାଇଟ୍ ଏବଂ ପଦବୀ","Task Assigner":"କାର୍ଯ୍ୟ ନିଯୁକ୍ତି","Terminated Employees":"ଚାକିରିରୁ ବିଦାୟ କରାଯାଇଥିବା କର୍ମଚାରୀ","Approvals":"ଅନୁମୋଦନ","Managers":"ମ୍ୟାନେଜରମାନେ","Sign out":"ସାଇନ୍ ଆଉଟ୍","English":"ଇଂରାଜୀ","WORKSPACE":"କାର୍ଯ୍ୟକ୍ଷେତ୍ର","MY WORKSPACE":"ମୋ କାର୍ଯ୍ୟକ୍ଷେତ୍ର","WORK MANAGEMENT":"କାର୍ଯ୍ୟ ପରିଚାଳନା","USER WORKSPACE":"ବ୍ୟବହାରକାରୀ କାର୍ଯ୍ୟକ୍ଷେତ୍ର","ADMIN CONTROL CENTRE":"ଆଡମିନ୍ ନିୟନ୍ତ୍ରଣ କେନ୍ଦ୍ର","A clear view of your workforce and daily operations.":"ଆପଣଙ୍କ କର୍ମଚାରୀ ଏବଂ ଦୈନିକ କାର୍ଯ୍ୟର ସ୍ପଷ୍ଟ ଚିତ୍ର।","Total Employees":"ମୋଟ କର୍ମଚାରୀ","Present Today":"ଆଜି ଉପସ୍ଥିତ","Pending Tasks":"ବାକି ଥିବା କାର୍ଯ୍ୟ","Terminated":"ଚାକିରିରୁ ବିଦାୟ","Pending Approvals":"ବାକି ଅନୁମୋଦନ","Across all active sites":"ସମସ୍ତ ସକ୍ରିୟ ସାଇଟ୍‌ରେ","Assigned to Managers":"ମ୍ୟାନେଜରଙ୍କୁ ଦିଆଯାଇଛି","Waiting for Founder review":"ଫାଉଣ୍ଡରଙ୍କ ଅନୁମୋଦନ ଅପେକ୍ଷାରେ","Attendance Overview":"ଉପସ୍ଥିତି ସାରାଂଶ","Notifications":"ବିଜ୍ଞପ୍ତି","View all →":"ସବୁ ଦେଖନ୍ତୁ →","Pending Tasks":"ବାକି ଥିବା କାର୍ଯ୍ୟ","Manage tasks →":"କାର୍ଯ୍ୟ ପରିଚାଳନା →","Attendance records":"ଉପସ୍ଥିତି ରେକର୍ଡ","Shared Supabase data":"ସେୟାର୍ କରାଯାଇଥିବା ତଥ୍ୟ","No attendance records yet.":"ଏପର୍ଯ୍ୟନ୍ତ ଉପସ୍ଥିତି ରେକର୍ଡ ନାହିଁ।","No employee data has been added.":"କୌଣସି କର୍ମଚାରୀ ତଥ୍ୟ ଯୋଡାଯାଇନାହିଁ।","No employee records yet.":"ଏପର୍ଯ୍ୟନ୍ତ କର୍ମଚାରୀ ରେକର୍ଡ ନାହିଁ।","No tasks assigned yet.":"ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କାର୍ଯ୍ୟ ଦିଆଯାଇନାହିଁ।","No approval submissions.":"କୌଣସି ଅନୁମୋଦନ ଅନୁରୋଧ ନାହିଁ।","Employee List":"କର୍ମଚାରୀ ତାଲିକା","Punch Attendance":"ଉପସ୍ଥିତି ଲେଖନ୍ତୁ","My Tasks":"ମୋ କାର୍ଯ୍ୟ","Submit for Approval":"ଅନୁମୋଦନ ପାଇଁ ପଠାନ୍ତୁ","NEW EMPLOYEE":"ନୂତନ କର୍ମଚାରୀ","NEW EMPLOYEE REQUEST":"ନୂତନ କର୍ମଚାରୀ ଅନୁରୋଧ","Employee code":"କର୍ମଚାରୀ କୋଡ୍","Employee full name":"କର୍ମଚାରୀଙ୍କ ପୂରା ନାମ","Full name":"ପୂରା ନାମ","Date of birth":"ଜନ୍ମ ତାରିଖ","Age (auto calculated)":"ବୟସ (ସ୍ୱୟଂ ଗଣନା)","Site":"ସାଇଟ୍","Designation":"ପଦବୀ","Phone number":"ଫୋନ୍ ନମ୍ବର","Joining date":"ଯୋଗଦାନ ତାରିଖ","Save Employee":"କର୍ମଚାରୀ ସଞ୍ଚୟ କରନ୍ତୁ","Submit Attendance":"ଉପସ୍ଥିତି ଦାଖଲ କରନ୍ତୁ","Attendance date":"ଉପସ୍ଥିତି ତାରିଖ","Attendance status":"ଉପସ୍ଥିତି ସ୍ଥିତି","Present":"ଉପସ୍ଥିତ","Absent":"ଅନୁପସ୍ଥିତ","Half day":"ଅର୍ଦ୍ଧ ଦିନ","Select employee":"କର୍ମଚାରୀ ବାଛନ୍ତୁ","Select site":"ସାଇଟ୍ ବାଛନ୍ତୁ","Select designation":"ପଦବୀ ବାଛନ୍ତୁ","Add Site":"ସାଇଟ୍ ଯୋଡନ୍ତୁ","Add Designation":"ପଦବୀ ଯୋଡନ୍ତୁ","Location":"ଅବସ୍ଥାନ","Assign a Task":"କାର୍ଯ୍ୟ ନିଯୁକ୍ତ କରନ୍ତୁ","Select Manager":"ମ୍ୟାନେଜର ବାଛନ୍ତୁ","Task title":"କାର୍ଯ୍ୟ ଶୀର୍ଷକ","Due date":"ଶେଷ ତାରିଖ","Assign Task":"କାର୍ଯ୍ୟ ଦିଅନ୍ତୁ","Approve":"ଅନୁମୋଦନ କରନ୍ତୁ","Reject":"ଖାରଜ କରନ୍ତୁ","Employee Data":"କର୍ମଚାରୀ ତଥ୍ୟ","Good morning, ":"ଶୁଭ ସକାଳ, ","Good afternoon, ":"ଶୁଭ ଅପରାହ୍ନ, ","Good evening, ":"ଶୁଭ ସନ୍ଧ୍ୟା, ","Welcome":"ସ୍ୱାଗତ","Here is your employee attendance and assigned work at a glance.":"ଏଠାରେ ଆପଣଙ୍କ କର୍ମଚାରୀ ଉପସ୍ଥିତି ଏବଂ ଦିଆଯାଇଥିବା କାର୍ଯ୍ୟର ସାରାଂଶ ଅଛି।","Employee Attendance Today":"ଆଜିର କର୍ମଚାରୀ ଉପସ୍ଥିତି","Employees marked present today":"ଆଜି ଉପସ୍ଥିତ ଭାବେ ଚିହ୍ନିତ କର୍ମଚାରୀ","Absent Today":"ଆଜି ଅନୁପସ୍ଥିତ","Tasks Assigned":"ଦିଆଯାଇଥିବା କାର୍ଯ୍ୟ","Tasks Assigned by Founder":"ଫାଉଣ୍ଡରଙ୍କ ଦ୍ୱାରା ଦିଆଯାଇଥିବା କାର୍ଯ୍ୟ","Attendance Reminder":"ଉପସ୍ଥିତି ସ୍ମାରକ","Open attendance →":"ଉପସ୍ଥିତି ଖୋଲନ୍ତୁ →","Employee records":"କର୍ମଚାରୀ ରେକର୍ଡ","Mark employee attendance":"କର୍ମଚାରୀଙ୍କ ଉପସ୍ଥିତି ଲେଖନ୍ତୁ","Recent attendance":"ସାମ୍ପ୍ରତିକ ଉପସ୍ଥିତି","No approved employee records yet.":"ଏପର୍ଯ୍ୟନ୍ତ ଅନୁମୋଦିତ କର୍ମଚାରୀ ରେକର୍ଡ ନାହିଁ।","View employee records and manage employment status.":"କର୍ମଚାରୀ ରେକର୍ଡ ଦେଖନ୍ତୁ ଏବଂ ଚାକିରି ସ୍ଥିତି ପରିଚାଳନା କରନ୍ତୁ।","Add employee":"କର୍ମଚାରୀ ଯୋଡନ୍ତୁ","My employee requests":"ମୋ କର୍ମଚାରୀ ଅନୁରୋଧ","Track approval status":"ଅନୁମୋଦନ ସ୍ଥିତି ଦେଖନ୍ତୁ","No employee requests submitted yet.":"ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କର୍ମଚାରୀ ଅନୁରୋଧ ପଠାଯାଇନାହିଁ।","Your submission will be added to the employee list only after Founder approval.":"ଫାଉଣ୍ଡରଙ୍କ ଅନୁମୋଦନ ପରେ ମାତ୍ର ଆପଣଙ୍କ ଅନୁରୋଧ କର୍ମଚାରୀ ତାଲିକାରେ ଯୋଡାଯିବ।","Submit for Founder Approval":"ଫାଉଣ୍ଡରଙ୍କ ଅନୁମୋଦନ ପାଇଁ ପଠାନ୍ତୁ","Site & Designation":"ସାଇଟ୍ ଏବଂ ପଦବୀ","Task Assigner":"କାର୍ଯ୍ୟ ନିଯୁକ୍ତି","Terminated Employees":"ଚାକିରିରୁ ବିଦାୟ କରାଯାଇଥିବା କର୍ମଚାରୀ","Approvals":"ଅନୁମୋଦନ","Managers":"ମ୍ୟାନେଜରମାନେ","Employee":"କର୍ମଚାରୀ","Code":"କୋଡ୍","Age":"ବୟସ","Status":"ସ୍ଥିତି","Action":"କାର୍ଯ୍ୟ","Terminate":"ଚାକିରିରୁ ବିଦାୟ କରନ୍ତୁ","Phone":"ଫୋନ୍","Reason":"କାରଣ","Pending":"ବାକି","Completed":"ସମାପ୍ତ","Rejected":"ଖାରଜ","Approved":"ଅନୁମୋଦିତ","No sites added.":"କୌଣସି ସାଇଟ୍ ଯୋଡାଯାଇନାହିଁ।","No designations added.":"କୌଣସି ପଦବୀ ଯୋଡାଯାଇନାହିଁ।","Select a site":"ସାଇଟ୍ ବାଛନ୍ତୁ","Select a designation":"ପଦବୀ ବାଛନ୍ତୁ","My submissions":"ମୋ ଅନୁରୋଧ","New submission":"ନୂତନ ଅନୁରୋଧ","Subject":"ବିଷୟ","Request type":"ଅନୁରୋଧ ପ୍ରକାର","Details":"ବିବରଣୀ","Send to Founder":"ଫାଉଣ୍ଡରଙ୍କୁ ପଠାନ୍ତୁ","No submissions yet.":"ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଅନୁରୋଧ ନାହିଁ।"
+"Dashboard":"ଡ୍ୟାସବୋର୍ଡ","Employee Attendance":"କର୍ମଚାରୀ ଉପସ୍ଥିତି","Employee Data":"କର୍ମଚାରୀ ତଥ୍ୟ","Add Employee":"କର୍ମଚାରୀ ଯୋଡନ୍ତୁ","Site & Designation":"ସାଇଟ୍ ଏବଂ ପଦବୀ","Task Assigner":"କାର୍ଯ୍ୟ ନିଯୁକ୍ତି","Terminated Employees":"ଚାକିରିରୁ ବିଦାୟ କରାଯାଇଥିବା କର୍ମଚାରୀ","Approvals":"ଅନୁମୋଦନ","Managers":"ମ୍ୟାନେଜରମାନେ","Sign out":"ସାଇନ୍ ଆଉଟ୍","English":"ଇଂରାଜୀ","WORKSPACE":"କାର୍ଯ୍ୟକ୍ଷେତ୍ର","MY WORKSPACE":"ମୋ କାର୍ଯ୍ୟକ୍ଷେତ୍ର","WORK MANAGEMENT":"କାର୍ଯ୍ୟ ପରିଚାଳନା","USER WORKSPACE":"ବ୍ୟବହାରକାରୀ କାର୍ଯ୍ୟକ୍ଷେତ୍ର","ADMIN CONTROL CENTRE":"ଆଡମିନ୍ ନିୟନ୍ତ୍ରଣ କେନ୍ଦ୍ର","Total Employees":"ମୋଟ କର୍ମଚାରୀ","Present Today":"ଆଜି ଉପସ୍ଥିତ","Pending Tasks":"ବାକି ଥିବା କାର୍ଯ୍ୟ","Pending Approvals":"ବାକି ଅନୁମୋଦନ","Notifications":"ବିଜ୍ଞପ୍ତି","No attendance records yet.":"ଏପର୍ଯ୍ୟନ୍ତ ଉପସ୍ଥିତି ରେକର୍ଡ ନାହିଁ।","No employee records yet.":"ଏପର୍ଯ୍ୟନ୍ତ କର୍ମଚାରୀ ରେକର୍ଡ ନାହିଁ।","No tasks assigned yet.":"ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କାର୍ଯ୍ୟ ଦିଆଯାଇନାହିଁ।","Employee List":"କର୍ମଚାରୀ ତାଲିକା","Punch Attendance":"ଉପସ୍ଥିତି ଲେଖନ୍ତୁ","My Tasks":"ମୋ କାର୍ଯ୍ୟ","Submit for Approval":"ଅନୁମୋଦନ ପାଇଁ ପଠାନ୍ତୁ","NEW EMPLOYEE REQUEST":"ନୂତନ କର୍ମଚାରୀ ଅନୁରୋଧ","Employee code":"କର୍ମଚାରୀ କୋଡ୍","Full name":"ପୂରା ନାମ","Date of birth":"ଜନ୍ମ ତାରିଖ","Age":"ବୟସ","Site":"ସାଇଟ୍","Site / project":"ସାଇଟ୍ / ପ୍ରକଳ୍ପ","Designation":"ପଦବୀ","Phone number":"ଫୋନ୍ ନମ୍ବର","Joining date":"ଯୋଗଦାନ ତାରିଖ","Submit Attendance":"ଉପସ୍ଥିତି ଦାଖଲ କରନ୍ତୁ","Submitting…":"ଦାଖଲ ହେଉଛି…","Attendance Date":"ଉପସ୍ଥିତି ତାରିଖ","Attendance":"ଉପସ୍ଥିତି","Attendance status":"ଉପସ୍ଥିତି ସ୍ଥିତି","Present":"ଉପସ୍ଥିତ","Absent":"ଅନୁପସ୍ଥିତ","Half day":"ଅର୍ଦ୍ଧ ଦିନ","Half Day":"ଅର୍ଦ୍ଧ ଦିନ","Not Marked":"ଚିହ୍ନିତ ହୋଇନାହିଁ","Locked":"ଲକ୍ ହୋଇଛି","LOCKED RECORDS":"ଲକ୍ ହୋଇଥିବା ରେକର୍ଡ","Punched At":"ଦାଖଲ ସମୟ","Today":"ଆଜି","Close":"ବନ୍ଦ କରନ୍ତୁ","Cancel":"ବାତିଲ କରନ୍ତୁ","Confirm & Submit":"ନିଶ୍ଚିତ କରି ଦାଖଲ କରନ୍ତୁ","Confirm Attendance Submission":"ଉପସ୍ଥିତି ଦାଖଲ ନିଶ୍ଚିତ କରନ୍ତୁ","Skipped (Not Marked)":"ବାଦ୍ ଦିଆଯାଇଛି (ଚିହ୍ନିତ ହୋଇନାହିଁ)","Select employee":"କର୍ମଚାରୀ ବାଛନ୍ତୁ","Select site":"ସାଇଟ୍ ବାଛନ୍ତୁ","Select designation":"ପଦବୀ ବାଛନ୍ତୁ","Select a site to load employees":"କର୍ମଚାରୀଙ୍କୁ ଦେଖିବା ପାଇଁ ଏକ ସାଇଟ୍ ବାଛନ୍ତୁ","Choose a site from the dropdown on the left to view employees and punch attendance.":"କର୍ମଚାରୀଙ୍କୁ ଦେଖିବା ଏବଂ ଉପସ୍ଥିତି ଲେଖିବା ପାଇଁ ବାମ ପାର୍ଶ୍ୱ ଡ୍ରପଡାଉନରୁ ଏକ ସାଇଟ୍ ବାଛନ୍ତୁ।","No active employees found for this site.":"ଏହି ସାଇଟ୍‌ରେ କୌଣସି ସକ୍ରିୟ କର୍ମଚାରୀ ମିଳିଲେ ନାହିଁ।","Attendance already submitted for all employees on this date. Editing is disabled.":"ଏହି ତାରିଖରେ ସମସ୍ତ କର୍ମଚାରୀଙ୍କ ଉପସ୍ଥିତି ଦାଖଲ ହୋଇସାରିଛି। ସମ୍ପାଦନା ବନ୍ଦ ଅଛି।","Once submitted, these attendance records are locked. You will not be able to edit or delete them later.":"ଥରେ ଦାଖଲ ହେଲେ ଏହି ଉପସ୍ଥିତି ରେକର୍ଡ ଲକ୍ ହୋଇଯିବ। ପରେ ଆପଣ ଏହାକୁ ସମ୍ପାଦନା କିମ୍ବା ବିଲୋପ କରିପାରିବେ ନାହିଁ।","Once attendance is punched for an employee on a date, it is permanently locked for Manager accounts. Employees left as Not Marked will not be saved until marked.":"ଥରେ କୌଣସି ତାରିଖ ପାଇଁ କର୍ମଚାରୀଙ୍କ ଉପସ୍ଥିତି ଦାଖଲ ହେଲେ ତାହା ମ୍ୟାନେଜର ଆକାଉଣ୍ଟ ପାଇଁ ସ୍ଥାୟୀ ଭାବେ ଲକ୍ ହୋଇଯିବ। ଚିହ୍ନିତ ହୋଇନଥିବା କର୍ମଚାରୀ ସଞ୍ଚୟ ହେବେ ନାହିଁ।","Select a site and date, mark each employee's attendance, and submit. Once submitted, records cannot be edited.":"ଏକ ସାଇଟ୍ ଏବଂ ତାରିଖ ବାଛନ୍ତୁ, ପ୍ରତ୍ୟେକ କର୍ମଚାରୀଙ୍କ ଉପସ୍ଥିତି ଚିହ୍ନିତ କରନ୍ତୁ ଏବଂ ଦାଖଲ କରନ୍ତୁ। ଥରେ ଦାଖଲ ହେଲେ ଏହାକୁ ସମ୍ପାଦନା କରିହେବ ନାହିଁ।","Read-only history of submitted employee attendance records":"ଦାଖଲ କରାଯାଇଥିବା କର୍ମଚାରୀ ଉପସ୍ଥିତିର କେବଳ ପଠନୀୟ ଇତିହାସ","Employee Name":"କର୍ମଚାରୀଙ୍କ ନାମ","Code":"କୋଡ୍","Employee":"କର୍ମଚାରୀ","Status":"ସ୍ଥିତି","Date":"ତାରିଖ","Good morning, ":"ଶୁଭ ସକାଳ, ","Good afternoon, ":"ଶୁଭ ଅପରାହ୍ନ, ","Good evening, ":"ଶୁଭ ସନ୍ଧ୍ୟା, ","Welcome":"ସ୍ୱାଗତ","Here is your employee attendance and assigned work at a glance.":"ଏଠାରେ ଆପଣଙ୍କ କର୍ମଚାରୀ ଉପସ୍ଥିତି ଏବଂ ଦିଆଯାଇଥିବା କାର୍ଯ୍ୟର ସାରାଂଶ ଅଛି।","Employee Attendance Today":"ଆଜିର କର୍ମଚାରୀ ଉପସ୍ଥିତି","Employees marked present today":"ଆଜି ଉପସ୍ଥିତ ଭାବେ ଚିହ୍ନିତ କର୍ମଚାରୀ","Absent Today":"ଆଜି ଅନୁପସ୍ଥିତ","Tasks Assigned":"ଦିଆଯାଇଥିବା କାର୍ଯ୍ୟ","Tasks Assigned by Founder":"ଫାଉଣ୍ଡରଙ୍କ ଦ୍ୱାରା ଦିଆଯାଇଥିବା କାର୍ଯ୍ୟ","Attendance Reminder":"ଉପସ୍ଥିତି ସ୍ମାରକ","Open attendance →":"ଉପସ୍ଥିତି ଖୋଲନ୍ତୁ →","Recent attendance":"ସାମ୍ପ୍ରତିକ ଉପସ୍ଥିତି","No approved employee records yet.":"ଏପର୍ଯ୍ୟନ୍ତ ଅନୁମୋଦିତ କର୍ମଚାରୀ ରେକର୍ଡ ନାହିଁ।","My Employee Requests":"ମୋ କର୍ମଚାରୀ ଅନୁରୋଧ","No employee requests submitted yet.":"ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କର୍ମଚାରୀ ଅନୁରୋଧ ପଠାଯାଇନାହିଁ।","Submit for Founder Approval":"ଫାଉଣ୍ଡରଙ୍କ ଅନୁମୋଦନ ପାଇଁ ପଠାନ୍ତୁ","Pending":"ବାକି","Completed":"ସମାପ୍ତ","Rejected":"ଖାରଜ","Approved":"ଅନୁମୋଦିତ","My submissions":"ମୋ ଅନୁରୋଧ","New submission":"ନୂତନ ଅନୁରୋଧ","Subject":"ବିଷୟ","Request type":"ଅନୁରୋଧ ପ୍ରକାର","Details":"ବିବରଣୀ","Send to Founder":"ଫାଉଣ୍ଡରଙ୍କୁ ପଠାନ୍ତୁ","No submissions yet.":"ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଅନୁରୋଧ ନାହିଁ।","No unread notifications.":"କୌଣସି ଅପଠିତ ବିଜ୍ଞପ୍ତି ନାହିଁ।","Mark all read":"ସବୁ ପଠିତ କରନ୍ତୁ","EMPLOYEE RECORDS":"କର୍ମଚାରୀ ରେକର୍ଡ","SHARED COMPANY RECORDS":"ସେୟାର୍ କରାଯାଇଥିବା କମ୍ପାନୀ ରେକର୍ଡ","YOUR ASSIGNED WORK":"ଆପଣଙ୍କୁ ଦିଆଯାଇଥିବା କାର୍ଯ୍ୟ","FOUNDER REVIEW":"ଫାଉଣ୍ଡର ସମୀକ୍ଷା","MY TASKS":"ମୋ କାର୍ଯ୍ୟ"
 };
 const originals=new WeakMap();
-function translate(lang){document.documentElement.lang=lang==='or'?'or':'en';document.querySelectorAll('[data-language]').forEach(b=>b.classList.toggle('active',b.dataset.language===lang));
-const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(!originals.has(n))originals.set(n,n.nodeValue);const original=originals.get(n),key=original.trim();let translated=dict[key];if(lang==='or'&&!translated){for(const prefix of ['Good morning, ','Good afternoon, ','Good evening, ']){if(key.startsWith(prefix)){translated=dict[prefix]+key.slice(prefix.length);break;}}}let next=original;if(lang==='or'&&translated){const leading=original.match(/^\s*/)?.[0]||'',trailing=original.match(/\s*$/)?.[0]||'';next=leading+translated+trailing;}if(n.nodeValue!==next)n.nodeValue=next;}
-document.querySelectorAll('input[placeholder],textarea[placeholder],button[title]').forEach(el=>{if(!el.dataset.originalPlaceholder&&el.placeholder)el.dataset.originalPlaceholder=el.placeholder;if(!el.dataset.originalTitle&&el.title)el.dataset.originalTitle=el.title;if(lang==='or'){if(el.dataset.originalPlaceholder&&dict[el.dataset.originalPlaceholder])el.placeholder=dict[el.dataset.originalPlaceholder];if(el.dataset.originalTitle&&dict[el.dataset.originalTitle])el.title=dict[el.dataset.originalTitle];}else{if(el.dataset.originalPlaceholder)el.placeholder=el.dataset.originalPlaceholder;if(el.dataset.originalTitle)el.title=el.dataset.originalTitle;}});
-localStorage.setItem('aaybee-language',lang);
+function shouldSkipNode(node){
+ let el=node.parentElement;
+ while(el){
+  if(el.hasAttribute('data-no-translate')||el.tagName==='SCRIPT'||el.tagName==='STYLE')return true;
+  el=el.parentElement;
+ }
+ return false;
 }
-let current=localStorage.getItem('aaybee-language')||'en';document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.language;translate(current)}));
-const observer=new MutationObserver(()=>{if(current==='or')translate('or')});observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+function translate(lang){
+ document.documentElement.lang=lang==='or'?'or':'en';
+ document.querySelectorAll('[data-language]').forEach(b=>b.classList.toggle('active',b.dataset.language===lang));
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;
+ while(n=walker.nextNode()){
+  if(shouldSkipNode(n))continue;
+  if(!originals.has(n))originals.set(n,n.nodeValue);
+  const original=originals.get(n),key=original.trim();
+  if(!key)continue;
+  let translated=dict[key];
+  if(lang==='or'&&!translated){
+   for(const prefix of ['Good morning, ','Good afternoon, ','Good evening, ']){
+    if(key.startsWith(prefix)){translated=dict[prefix]+key.slice(prefix.length);break;}
+   }
+  }
+  let next=original;
+  if(lang==='or'&&translated){
+   const leading=original.match(/^\s*/)?.[0]||'',trailing=original.match(/\s*$/)?.[0]||'';
+   next=leading+translated+trailing;
+  }
+  if(n.nodeValue!==next)n.nodeValue=next;
+ }
+ document.querySelectorAll('input[placeholder],textarea[placeholder],button[title]').forEach(el=>{
+  if(!el.dataset.originalPlaceholder&&el.placeholder)el.dataset.originalPlaceholder=el.placeholder;
+  if(!el.dataset.originalTitle&&el.title)el.dataset.originalTitle=el.title;
+  if(lang==='or'){
+   if(el.dataset.originalPlaceholder&&dict[el.dataset.originalPlaceholder])el.placeholder=dict[el.dataset.originalPlaceholder];
+   if(el.dataset.originalTitle&&dict[el.dataset.originalTitle])el.title=dict[el.dataset.originalTitle];
+  }else{
+   if(el.dataset.originalPlaceholder)el.placeholder=el.dataset.originalPlaceholder;
+   if(el.dataset.originalTitle)el.title=el.dataset.originalTitle;
+  }
+ });
+ localStorage.setItem('aaybee-language',lang);
+}
+let current=localStorage.getItem('aaybee-language')||'en';
+document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.language;translate(current);}));
+const observer=new MutationObserver(()=>{if(current==='or')translate('or');});
+observer.observe(document.body,{childList:true,subtree:true,characterData:true});
 translate(current);
 })();
 </script>
-</body></html>
+</body>
+</html>
